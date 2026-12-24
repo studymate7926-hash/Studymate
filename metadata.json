@@ -1,0 +1,8 @@
+{
+  "name": "StudyMate",
+  "description": "StudyMate – All-in-One Student Productivity & Learning App. Plan Smart, Study Better, Achieve More.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

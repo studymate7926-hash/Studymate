@@ -1,0 +1,368 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile and preferences for a StudyMate student user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 250000 },
+        "institution": { "type": "string", "maxLength": 140 },
+        "major": { "type": "string", "maxLength": 140 },
+        "semester": { "type": "string", "maxLength": 60 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "language": { "type": "string", "enum": ["en", "ms"], "maxLength": 5 },
+        "theme": { "type": "string", "enum": ["light", "dark"], "maxLength": 10 },
+        "weekStart": { "type": "string", "enum": ["monday", "sunday"], "maxLength": 10 },
+        "defaultReminderMinutes": { "type": "number" },
+        "dailyStudyGoalMinutes": { "type": "number" },
+        "monthlyBudget": { "type": "number" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "language", "theme", "weekStart", "defaultReminderMinutes", "dailyStudyGoalMinutes", "monthlyBudget", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "TimetableItem": {
+      "title": "TimetableItem",
+      "description": "A recurring weekly class schedule entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "lecturer": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 120 },
+        "dayOfWeek": { "type": "number" },
+        "startTime": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$", "maxLength": 5 },
+        "endTime": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$", "maxLength": 5 },
+        "color": { "type": "string", "maxLength": 20 },
+        "semester": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "lecturer", "location", "dayOfWeek", "startTime", "endTime", "color", "semester", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "A student assignment, homework, project, or personal task.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "category": { "type": "string", "enum": ["Homework", "Assignments", "Group Projects", "Reports", "Practical Work", "Personal Tasks"], "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "deadline": { "type": "string", "maxLength": 30 },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High"], "maxLength": 10 },
+        "completed": { "type": "boolean" },
+        "attachmentId": { "type": "string", "maxLength": 128 },
+        "attachmentName": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "description", "category", "subject", "deadline", "priority", "completed", "createdAt", "updatedAt"]
+    },
+    "ReminderItem": {
+      "title": "ReminderItem",
+      "description": "A scheduled reminder with lead time and recurrence.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "dateTime": { "type": "string", "maxLength": 40 },
+        "repeat": { "type": "string", "enum": ["none", "daily", "weekly", "monthly", "custom"], "maxLength": 15 },
+        "customIntervalDays": { "type": "number" },
+        "remindBeforeMinutes": { "type": "number" },
+        "snoozedUntil": { "type": "string", "maxLength": 40 },
+        "completed": { "type": "boolean" },
+        "sourceType": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "description", "dateTime", "repeat", "customIntervalDays", "remindBeforeMinutes", "completed", "createdAt", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "An interactive calendar event categorized by academic or personal activity.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["Classes", "Assignments", "Examinations", "Personal Activities", "Study Sessions", "Reminders"], "maxLength": 40 },
+        "date": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "endTime": { "type": "string", "maxLength": 10 },
+        "color": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "description", "category", "date", "startTime", "endTime", "color", "createdAt", "updatedAt"]
+    },
+    "ExaminationItem": {
+      "title": "ExaminationItem",
+      "description": "An upcoming or past exam with countdown and revision checklist.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 180 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "examDate": { "type": "string", "maxLength": 20 },
+        "examTime": { "type": "string", "maxLength": 10 },
+        "location": { "type": "string", "maxLength": 140 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "targetHours": { "type": "number" },
+        "completedChecklistCount": { "type": "number" },
+        "checklistItems": { "type": "array" },
+        "reminderEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "subject", "examDate", "examTime", "location", "notes", "targetHours", "completedChecklistCount", "checklistItems", "reminderEnabled", "createdAt", "updatedAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "A planned or completed study/Pomodoro/revision session.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "topic": { "type": "string", "maxLength": 180 },
+        "goal": { "type": "string", "maxLength": 300 },
+        "durationMinutes": { "type": "number" },
+        "mode": { "type": "string", "enum": ["pomodoro", "focus", "revision", "interleaving"], "maxLength": 20 },
+        "status": { "type": "string", "enum": ["planned", "completed"], "maxLength": 15 },
+        "date": { "type": "string", "maxLength": 20 },
+        "scheduledTime": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "topic", "goal", "durationMinutes", "mode", "status", "date", "scheduledTime", "createdAt", "updatedAt"]
+    },
+    "StudyTechniqueProgress": {
+      "title": "StudyTechniqueProgress",
+      "description": "User progress, favorite state, and saved notes/artifacts for each study technique.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "techniqueKey": { "type": "string", "maxLength": 40 },
+        "isFavorite": { "type": "boolean" },
+        "sessionsCompleted": { "type": "number" },
+        "savedEntries": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "techniqueKey", "isFavorite", "sessionsCompleted", "savedEntries", "createdAt", "updatedAt"]
+    },
+    "FlashcardItem": {
+      "title": "FlashcardItem",
+      "description": "A study flashcard with subject and difficulty level.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "front": { "type": "string", "maxLength": 1000 },
+        "back": { "type": "string", "maxLength": 2000 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Difficult"], "maxLength": 15 },
+        "reviewCount": { "type": "number" },
+        "nextReviewDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "front", "back", "difficulty", "reviewCount", "nextReviewDate", "createdAt", "updatedAt"]
+    },
+    "QuizRecord": {
+      "title": "QuizRecord",
+      "description": "A completed practice quiz attempt and score.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "score": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subject", "score", "totalQuestions", "createdAt"]
+    },
+    "NoteItem": {
+      "title": "NoteItem",
+      "description": "A digital notebook entry or uploaded study material reference.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "maxLength": 20000 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "pinned": { "type": "boolean" },
+        "favorite": { "type": "boolean" },
+        "attachmentId": { "type": "string", "maxLength": 128 },
+        "attachmentName": { "type": "string", "maxLength": 180 },
+        "attachmentMime": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "description", "content", "subject", "pinned", "favorite", "createdAt", "updatedAt"]
+    },
+    "AttachmentItem": {
+      "title": "AttachmentItem",
+      "description": "Binary data URL payload (first chunk or complete payload) for user-uploaded study PDFs or images up to 5 MB.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "mimeType": { "type": "string", "maxLength": 80 },
+        "sizeBytes": { "type": "number" },
+        "dataUrl": { "type": "string", "maxLength": 700000 },
+        "chunkCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fileName", "mimeType", "sizeBytes", "dataUrl", "createdAt"]
+    },
+    "AttachmentChunk": {
+      "title": "AttachmentChunk",
+      "description": "Additional data URL chunk for attachments larger than 650 KB (up to 5 MB total).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "index": { "type": "number" },
+        "data": { "type": "string", "maxLength": 700000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "index", "data", "createdAt"]
+    },
+    "HabitItem": {
+      "title": "HabitItem",
+      "description": "A daily student study habit with completion dates.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "targetPerWeek": { "type": "number" },
+        "completedDates": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "targetPerWeek", "completedDates", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "A class attendance log entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["Present", "Absent", "Late"], "maxLength": 15 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "date", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "ExpenseItem": {
+      "title": "ExpenseItem",
+      "description": "A student daily expense record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Food", "Transportation", "Books", "Stationery", "Personal Expenses", "Other"], "maxLength": 30 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "amount", "date", "notes", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification entry for reminders, deadlines, exams, and sessions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "message": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["class", "assignment", "exam", "study", "reminder", "habit", "revision"], "maxLength": 20 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "message", "category", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences."
+    },
+    "/users/{userId}/timetables/{itemId}": {
+      "schema": { "$ref": "#/entities/TimetableItem" },
+      "description": "User-scoped class timetable items."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "User-scoped tasks and assignments."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderItem" },
+      "description": "User-scoped smart reminders."
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CalendarEvent" },
+      "description": "User-scoped calendar events."
+    },
+    "/users/{userId}/examinations/{examId}": {
+      "schema": { "$ref": "#/entities/ExaminationItem" },
+      "description": "User-scoped examinations and revision checklists."
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "User-scoped study planner and Pomodoro sessions."
+    },
+    "/users/{userId}/studyTechniques/{techId}": {
+      "schema": { "$ref": "#/entities/StudyTechniqueProgress" },
+      "description": "User-scoped study technique progress and artifacts."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardItem" },
+      "description": "User-scoped flashcards."
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizRecord" },
+      "description": "User-scoped practice quiz scores."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/NoteItem" },
+      "description": "User-scoped notes and study materials."
+    },
+    "/users/{userId}/attachments/{attachmentId}": {
+      "schema": { "$ref": "#/entities/AttachmentItem" },
+      "description": "User-scoped uploaded PDF/image payloads (up to 5 MB)."
+    },
+    "/users/{userId}/attachments/{attachmentId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/AttachmentChunk" },
+      "description": "User-scoped attachment payload chunks."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/HabitItem" },
+      "description": "User-scoped daily habits."
+    },
+    "/users/{userId}/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "User-scoped attendance records."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseItem" },
+      "description": "User-scoped student expenses."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-scoped notifications."
+    }
+  }
+}
